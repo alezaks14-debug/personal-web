@@ -1,0 +1,52 @@
+# AI Knowledge Distiller - Model Configuration
+# All models use OpenAI-compatible API
+
+providers:
+  deepseek:
+    base_url: https://api.deepseek.com/v1
+    api_key: ${DEEPSEEK_API_KEY}
+    models:
+      - id: deepseek-chat
+        name: DeepSeek V3
+        context_window: 65536
+
+  openai:
+    base_url: https://api.openai.com/v1
+    api_key: ${OPENAI_API_KEY}
+    models:
+      - id: gpt-4o
+        name: GPT-4o
+        context_window: 128000
+      - id: gpt-4o-mini
+        name: GPT-4o Mini
+        context_window: 128000
+
+  qwen:
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api_key: ${QWEN_API_KEY}
+    models:
+      - id: qwen-plus
+        name: Qwen Plus
+        context_window: 131072
+      - id: qwen-max
+        name: Qwen Max
+        context_window: 32768
+
+  gemini:
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key: ${GEMINI_API_KEY}
+    models:
+      - id: gemini-2.0-flash
+        name: Gemini 2.0 Flash
+        context_window: 1048576
+
+# Default model to use when not specified
+default:
+  provider: deepseek
+  model: deepseek-chat
+
+# Chunking configuration
+chunking:
+  chunk_size: 2000
+  chunk_overlap: 200
+  max_chunks: 500
